@@ -3,7 +3,7 @@
 
 <img src="assets/cli-task-manager-banner.gif" alt="CLI Task Manager Banner" width="100%">
 
-# 🐍 Python CLI Task Manager
+#  Python CLI Task Manager
 
 ### Organize Tasks • Track Progress • Stay Productive
 
@@ -66,7 +66,7 @@ This repository contains **two separate and independently executable Python prog
 
 ![Programs](https://img.shields.io/badge/PROGRAMS-142D4E?style=flat-square)
 
-## 🐍 Description of Both Programs
+##  Description of Both Programs
 
 ### 1. `task_manager.py`
 
@@ -267,7 +267,7 @@ python-cli-task-manager/
 ## 👩‍💻 Author Details
 
 - **GitHub:** [seharsiddique1507](https://github.com/seharsiddique1507)
-- **Repository:** [Python CLI Task Manager](https://github.com/seharsiddique1507/python-cli-task-manager)
+- **Repository:** https://github.com/seharsiddique1507/python-cli-task-manager
 - **Email:** seharsiddique15@gmail.com
 
 ---
