@@ -11,7 +11,19 @@
   ![Status](https://img.shields.io/badge/Project-Completed-2E8B57)
 </div>
 
----
+
+<div align="center">
+
+### 🚀 Explore Project
+
+[![Features](https://img.shields.io/badge/✨_Features-Explore-142D4E?style=for-the-badge)](#project-overview)
+[![Programs](https://img.shields.io/badge/🐍_Programs-View-3776AB?style=for-the-badge)](#description-of-both-programs)
+[![Installation](https://img.shields.io/badge/⚡_Installation-Run-2E8B57?style=for-the-badge)](#how-to-run-both-programs)
+[![Screenshots](https://img.shields.io/badge/🖥️_Screenshots-Preview-6C5CE7?style=for-the-badge)](#program-screenshots)
+[![Tests](https://img.shields.io/badge/🧪_Tests-Results-E67E22?style=for-the-badge)](#unit-cases--test-cases-with-test-results)
+
+</div>
+
 
 ## Project Overview
 
