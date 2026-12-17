@@ -4,7 +4,6 @@
   # Python CLI Task Manager
   **A two-program Python project for organizing tasks and analyzing progress.**
 
-  [Features](#project-overview) · [Programs](#description-of-both-programs) · [Installation](#how-to-run-both-programs) · [Screenshots](#program-screenshots) · [Tests](#unit-cases--test-cases-with-test-results)
 
   ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
   ![CLI](https://img.shields.io/badge/Interface-Command%20Line-142D4E)
@@ -14,7 +13,7 @@
 
 <div align="center">
 
-### 🚀 Explore Project
+###  Explore Project
 
 [![Features](https://img.shields.io/badge/✨_Features-Explore-142D4E?style=for-the-badge)](#project-overview)
 [![Programs](https://img.shields.io/badge/🐍_Programs-View-3776AB?style=for-the-badge)](#description-of-both-programs)
