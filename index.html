@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Task Manager Dashboard</title>
+<title>Python CLI Task Manager</title>
 
 <style>
 * {
@@ -14,72 +14,217 @@
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
-body {
-    background: #f2f5fa;
-    color: #1c2940;
+:root {
+    --navy: #101e3a;
+    --blue: #24476b;
+    --orange: #f28c28;
+    --bg: #f3f5f9;
+    --text: #26364f;
+    --muted: #7b879b;
+    --border: #e4e9f1;
 }
 
-header {
-    background: #101e3a;
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
     color: white;
-    padding: 25px 8%;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 5px 10px 38px;
+    letter-spacing: .5px;
+}
+
+.logo span { color: var(--orange); }
+
+.sidebar-label {
+    color: #8293ad;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 12px;
+}
+
+.nav a {
+    display: block;
+    text-decoration: none;
+    color: #c4cede;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav a:hover, .nav a.active {
+    background: #263957;
+    color: white;
+    border-left: 3px solid var(--orange);
+}
+
+.sidebar-info {
+    margin-top: 55px;
+    padding: 17px 12px;
+    border-top: 1px solid #34445d;
+    color: #aab7cb;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 4%;
+}
+
+.topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 32px;
+    gap: 15px;
 }
 
-header h1 {
-    font-size: 27px;
+.topbar h1 {
+    color: var(--navy);
+    font-size: 26px;
 }
 
-header p {
-    color: #b8c5dc;
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.profile {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-bottom: 35px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--muted);
     margin-top: 5px;
 }
 
-.container {
-    width: 85%;
-    max-width: 1200px;
-    margin: 35px auto;
+.program-label {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
+
+/* CARDS */
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 17px;
 }
 
 .stat-card {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px #0000000c;
-    border-left: 5px solid #f28c28;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    border-left: 4px solid var(--orange);
 }
 
-.stat-card h3 {
-    color: #71809a;
-    font-size: 15px;
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .stat-card h2 {
-    font-size: 32px;
-    margin-top: 12px;
-    color: #101e3a;
+    font-size: 31px;
+    margin: 10px 0 4px;
+    color: var(--navy);
 }
+
+.stat-card small {
+    color: #9aa5b5;
+    font-size: 11px;
+}
+
+/* PANELS */
 
 .panel {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 15px #0000000c;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 24px;
+    margin-bottom: 22px;
 }
 
-.panel h2 {
-    margin-bottom: 20px;
-    color: #101e3a;
+.panel h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 17px;
+}
+
+/* INPUTS */
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dce2ec;
+    border-radius: 7px;
+    background: white;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
 }
 
 form {
@@ -88,26 +233,8 @@ form {
     gap: 15px;
 }
 
-input, textarea, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5dce8;
-    border-radius: 7px;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus, textarea:focus, select:focus {
-    border-color: #f28c28;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 80px;
-}
-
 .full {
-    grid-column: 1 / 3;
+    grid-column: 1 / -1;
 }
 
 button {
@@ -115,296 +242,807 @@ button {
     padding: 11px 17px;
     border-radius: 7px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 button:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+    transform: translateY(-1px);
+    opacity: .9;
 }
 
-.add-btn {
-    background: #f28c28;
+.primary {
+    background: var(--orange);
     color: white;
 }
 
-.search-row {
+.dark-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.light-btn {
+    background: #edf1f7;
+    color: var(--navy);
+}
+
+.danger-btn {
+    background: #fff0f0;
+    color: #b42323;
+}
+
+/* MENU */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.menu-option {
+    background: #f7f8fb;
+    border: 1px solid var(--border);
+    padding: 17px 12px;
+    border-radius: 8px;
+    text-align: left;
+    color: var(--navy);
+}
+
+.menu-option:hover {
+    border-color: var(--orange);
+    background: #fffaf4;
+}
+
+.menu-option strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.menu-option small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* TASKS */
+
+.toolbar {
     display: flex;
     gap: 12px;
     margin-bottom: 20px;
 }
 
-.search-row input {
-    flex: 1;
-}
+.toolbar input { flex: 1; }
 
 .task-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
 }
 
 .task {
-    border: 1px solid #e1e6ef;
-    border-radius: 10px;
-    padding: 20px;
-    background: #fff;
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 9px;
+    background: white;
 }
 
 .task h3 {
-    color: #101e3a;
-    margin-bottom: 10px;
-}
-
-.task p {
-    color: #66748b;
-    margin-bottom: 12px;
-    line-height: 1.5;
+    font-size: 15px;
+    margin-bottom: 9px;
     overflow-wrap: anywhere;
 }
 
-.task-info {
+.task p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.tags {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 15px;
+    gap: 7px;
+    margin-bottom: 16px;
 }
 
 .tag {
-    padding: 5px 10px;
+    font-size: 10px;
+    padding: 5px 9px;
     border-radius: 20px;
-    background: #eaf0fa;
-    color: #29446c;
-    font-size: 12px;
+    background: #edf1f8;
+    color: #425875;
 }
 
-.pending {
+.tag.Pending {
     background: #fff1d6;
     color: #a56700;
 }
 
-.completed {
+.tag.Completed {
     background: #dcf8e7;
     color: #14733b;
 }
 
 .actions {
     display: flex;
-    gap: 10px;
-}
-
-.status-btn {
-    background: #101e3a;
-    color: white;
-}
-
-.delete-btn {
-    background: #ffe4e4;
-    color: #b42323;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .empty {
-    color: #77849a;
     text-align: center;
     padding: 30px;
-    grid-column: 1 / 3;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    font-size: 13px;
+}
+
+/* REPORT */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.report-box {
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.report-box h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.progress-circle {
+    height: 125px;
+    width: 125px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--orange) var(--progress, 0%),
+        #edf0f5 0
+    );
+    display: grid;
+    place-items: center;
+    margin: 15px auto;
+}
+
+.progress-inner {
+    height: 98px;
+    width: 98px;
+    border-radius: 50%;
+    background: white;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.report-row {
+    margin-bottom: 17px;
+}
+
+.report-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 8px;
+    background: #edf0f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 20px;
+}
+
+.report-box ul {
+    list-style: none;
+}
+
+.report-box li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.report-box li:last-child { border: none; }
+
+.report-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+/* ANALYZER */
+
+.analyzer-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+}
+
+.analyzer-form input {
+    flex: 1;
+}
+
+.analyzer-tasks {
+    margin-top: 25px;
+}
+
+.analyzer-task {
+    background: #f8f9fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 13px;
+}
+
+.analyzer-task h4 {
+    font-size: 13px;
+    margin-bottom: 13px;
+    color: var(--navy);
+}
+
+.analyzer-report {
+    display: none;
+    margin-top: 25px;
 }
 
 footer {
     text-align: center;
     padding: 25px;
-    color: #71809a;
+    font-size: 11px;
+    color: var(--muted);
 }
 
-@media (max-width: 700px) {
-    header {
-        padding: 20px;
-    }
+/* RESPONSIVE */
 
-    .container {
-        width: 92%;
-    }
+@media(max-width: 1000px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
-    .stats, .task-list {
-        grid-template-columns: 1fr;
-    }
+@media(max-width: 750px) {
+    .sidebar { width: 190px; }
+    main { padding: 23px 3%; }
+    .stats { grid-template-columns: 1fr; }
+    .task-list { grid-template-columns: 1fr; }
+}
 
-    form {
-        grid-template-columns: 1fr;
-    }
-
-    .full {
-        grid-column: auto;
-    }
-
-    .search-row {
-        flex-direction: column;
-    }
+@media(max-width: 550px) {
+    .layout { display: block; }
+    .sidebar { width: 100%; padding: 18px; }
+    .logo { margin-bottom: 18px; }
+    .sidebar-label, .sidebar-info { display: none; }
+    .nav { display: flex; flex-wrap: wrap; }
+    .nav a { padding: 9px; font-size: 11px; }
+    main { padding: 20px 13px; }
+    .topbar h1 { font-size: 21px; }
+    .profile { display: none; }
+    .report-grid { grid-template-columns: 1fr; }
+    form { grid-template-columns: 1fr; }
+    .full { grid-column: auto; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .toolbar { flex-direction: column; }
+    .analyzer-form { flex-direction: column; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div>
-        <h1>Task Manager</h1>
-        <p>Organize your tasks. Achieve your goals.</p>
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">TASK<span>.</span>MANAGER</div>
+
+    <div class="sidebar-label">MAIN DASHBOARD</div>
+
+    <nav class="nav">
+        <a href="#dashboard" class="active">▦ Overview</a>
+        <a href="#program1">01. Task Manager</a>
+        <a href="#program2">02. Summary Analyzer</a>
+        <a href="#reports">Progress Reports</a>
+    </nav>
+
+    <div class="sidebar-label">PROJECT DETAILS</div>
+
+    <div class="sidebar-info">
+        <strong>Python CLI Project</strong>
+        <br>
+        Two Independent Programs
+        <br>
+        Python 3.9+
+        <br><br>
+        Organize. Track. Achieve.
     </div>
-    <span>✦ My Dashboard</span>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+<header class="topbar" id="dashboard">
+    <div>
+        <h1>Task Manager Dashboard</h1>
+        <p>Explore both programs of your Python task management project.</p>
+    </div>
+    <div class="profile">✦ Project Preview</div>
 </header>
 
-<div class="container">
+<!-- PROJECT INTRODUCTION -->
 
-    <section class="stats">
+<section class="panel section">
+
+    <div class="program-label">PYTHON PROJECT / OVERVIEW</div>
+
+    <h2 style="font-size:24px;color:#101e3a;margin-bottom:10px;">
+        Organize Tasks. Track Progress.
+    </h2>
+
+    <p style="color:#7b879b;font-size:13px;line-height:1.8;">
+        A command-line task management project containing two
+        separate Python programs for managing daily tasks and
+        analyzing task progress.
+    </p>
+
+</section>
+
+<!-- PROGRAM 1 -->
+
+<section class="section" id="program1">
+
+    <div class="section-heading">
+        <div>
+            <div class="program-label">PROGRAM 01</div>
+            <h2>Interactive CLI Task Manager</h2>
+            <p>Manage, search, update and organize your tasks.</p>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats" style="margin-bottom:23px;">
+
         <div class="stat-card">
-            <h3>Total Tasks</h3>
+            <p>Total Tasks</p>
             <h2 id="total">0</h2>
+            <small>All recorded tasks</small>
         </div>
 
         <div class="stat-card">
-            <h3>Pending Tasks</h3>
+            <p>Pending Tasks</p>
             <h2 id="pending">0</h2>
+            <small>Awaiting completion</small>
         </div>
 
         <div class="stat-card">
-            <h3>Completed Tasks</h3>
+            <p>Completed Tasks</p>
             <h2 id="completed">0</h2>
+            <small>Successfully completed</small>
         </div>
-    </section>
 
-    <section class="panel">
-        <h2>＋ Add New Task</h2>
+    </div>
+
+    <!-- CLI MENU -->
+
+    <div class="panel">
+
+        <h3>CLI Main Menu</h3>
+
+        <div class="menu-grid">
+
+            <button class="menu-option" onclick="goTo('addTask')">
+                <strong>01. Add New Task</strong>
+                <small>Create a task</small>
+            </button>
+
+            <button class="menu-option" onclick="goTo('allTasks')">
+                <strong>02. Display All Tasks</strong>
+                <small>View task records</small>
+            </button>
+
+            <button class="menu-option" onclick="goTo('allTasks')">
+                <strong>03. Search Task</strong>
+                <small>Find by ID or title</small>
+            </button>
+
+            <button class="menu-option" onclick="goTo('allTasks')">
+                <strong>04. Update Status</strong>
+                <small>Change task status</small>
+            </button>
+
+            <button class="menu-option" onclick="goTo('allTasks')">
+                <strong>05. Delete Task</strong>
+                <small>Remove a task</small>
+            </button>
+
+            <button class="menu-option" onclick="goTo('allTasks')">
+                <strong>06. Tasks by Category</strong>
+                <small>Filter categories</small>
+            </button>
+
+            <button class="menu-option" onclick="countTasks()">
+                <strong>07. Count Tasks</strong>
+                <small>View task counts</small>
+            </button>
+
+            <button class="menu-option" onclick="exitProgram()">
+                <strong>08. Exit</strong>
+                <small>End demonstration</small>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ADD TASK -->
+
+    <div class="panel" id="addTask">
+
+        <h3>＋ Add a New Task</h3>
 
         <form id="taskForm">
-            <input id="title" placeholder="Task Title" required>
 
-            <select id="category">
+            <input id="taskTitle"
+                placeholder="Enter task title" required>
+
+            <select id="taskCategory">
                 <option>Study</option>
                 <option>Work</option>
                 <option>Personal</option>
                 <option>Health</option>
             </select>
 
-            <textarea id="description"
+            <textarea id="taskDescription"
                 class="full"
-                placeholder="Task Description"
+                placeholder="Enter task description"
                 required></textarea>
 
-            <select id="status">
-                <option>Pending</option>
-                <option>Completed</option>
-            </select>
-
-            <button class="add-btn" type="submit">
+            <button class="primary full" type="submit">
                 Add Task
             </button>
+
         </form>
-    </section>
 
-    <section class="panel">
-        <h2>My Tasks</h2>
+        <p class="report-note">
+            New tasks are automatically assigned Pending status,
+            as in your Python program.
+        </p>
 
-        <div class="search-row">
-            <input id="search" placeholder="Search by task ID or title">
+    </div>
 
-            <select id="filter">
+    <!-- ALL TASKS -->
+
+    <div class="panel" id="allTasks">
+
+        <div class="section-heading">
+            <div>
+                <h3 style="margin-bottom:5px;">All Tasks</h3>
+                <p style="font-size:12px;color:#7b879b;">
+                    Search and manage your task records.
+                </p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+
+            <input id="search"
+                placeholder="Search by task ID or title">
+
+            <select id="categoryFilter">
                 <option value="All">All Categories</option>
                 <option>Study</option>
                 <option>Work</option>
                 <option>Personal</option>
                 <option>Health</option>
             </select>
+
         </div>
 
-        <div id="taskList" class="task-list"></div>
-    </section>
+        <div class="task-list" id="taskList"></div>
 
-</div>
+    </div>
+
+</section>
+
+<!-- PROGRAM 2 -->
+
+<section class="section" id="program2">
+
+    <div class="section-heading">
+        <div>
+            <div class="program-label">PROGRAM 02</div>
+            <h2>Task Summary & Progress Analyzer</h2>
+            <p>Collect independent task information and generate a report.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3>Step 01 — Enter Task Count</h3>
+
+        <form id="countForm" class="analyzer-form">
+
+            <input type="number"
+                id="taskCount"
+                min="0"
+                step="1"
+                placeholder="How many tasks would you like to analyze?"
+                required>
+
+            <button class="primary" type="submit">
+                Continue
+            </button>
+
+        </form>
+
+        <p class="report-note">
+            This analyzer collects its own tasks independently
+            from Program 1.
+        </p>
+
+    </div>
+
+    <!-- COLLECT TASKS -->
+
+    <div class="panel" id="collectionPanel" style="display:none;">
+
+        <h3>Step 02 — Collect Task Information</h3>
+
+        <form id="collectionForm">
+
+            <div id="collectionFields" class="full"></div>
+
+            <button class="primary full" type="submit">
+                Generate Progress Report
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ANALYZER REPORT -->
+
+    <div class="panel analyzer-report" id="analyzerReport">
+
+        <div class="section-heading">
+            <div>
+                <div class="program-label">FINAL ANALYSIS</div>
+                <h2>Task Summary & Progress Report</h2>
+                <p>Independent analysis of collected tasks.</p>
+            </div>
+
+            <button class="light-btn" onclick="resetAnalyzer()">
+                New Analysis
+            </button>
+        </div>
+
+        <div class="stats" style="margin-bottom:22px;">
+
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="aTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Tasks</p>
+                <h2 id="aCompleted">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Tasks</p>
+                <h2 id="aPending">0</h2>
+            </div>
+
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-box">
+
+                <h3>Task Completion Percentage</h3>
+
+                <div class="progress-circle" id="analyzerCircle">
+                    <div class="progress-inner" id="aPercentage">
+                        0%
+                    </div>
+                </div>
+
+                <p style="text-align:center;font-size:11px;color:#7b879b;">
+                    Overall completion rate
+                </p>
+
+            </div>
+
+            <div class="report-box">
+
+                <h3>Tasks in Each Category</h3>
+
+                <div id="aCategories"></div>
+
+            </div>
+
+            <div class="report-box">
+
+                <h3>Pending Tasks</h3>
+
+                <ul id="aPendingList"></ul>
+
+            </div>
+
+            <div class="report-box">
+
+                <h3>Completed Tasks</h3>
+
+                <ul id="aCompletedList"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROGRAM 1 REPORT -->
+
+<section class="section" id="reports">
+
+    <div class="section-heading">
+        <div>
+            <div class="program-label">PROGRAM 01</div>
+            <h2>Task Count Summary</h2>
+            <p>Current counts from the CLI Task Manager.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="report-grid">
+
+            <div class="report-box">
+                <h3>Task Counts</h3>
+
+                <div class="report-label">
+                    <span>Total Tasks</span>
+                    <strong id="rTotal">0</strong>
+                </div>
+
+                <div class="report-label">
+                    <span>Pending Tasks</span>
+                    <strong id="rPending">0</strong>
+                </div>
+
+                <div class="report-label">
+                    <span>Completed Tasks</span>
+                    <strong id="rCompleted">0</strong>
+                </div>
+
+                <button class="dark-btn"
+                    onclick="countTasks()"
+                    style="margin-top:15px;">
+                    Refresh Counts
+                </button>
+
+            </div>
+
+            <div class="report-box">
+                <h3>Task Categories</h3>
+                <div id="rCategories"></div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
 
 <footer>
-    Python Task Manager Project | Task Organizer
+    Python CLI Task Manager | Two Independent Programs | Python 3.9+
 </footer>
 
-<script>
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-let nextId = Number(localStorage.getItem("nextId")) || 1;
+</main>
+</div>
 
-const form = document.getElementById("taskForm");
+<script>
+
+/* =====================================
+   PROGRAM 1: CLI TASK MANAGER
+===================================== */
+
+const CATEGORIES = ["Study", "Work", "Personal", "Health"];
+const STATUSES = ["Pending", "Completed"];
+
+let tasks = [];
+let nextTaskId = 1;
+
+const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
 const search = document.getElementById("search");
-const filter = document.getElementById("filter");
+const categoryFilter = document.getElementById("categoryFilter");
 
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-    localStorage.setItem("nextId", nextId);
+function goTo(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-function updateStats() {
-    document.getElementById("total").textContent = tasks.length;
-
-    document.getElementById("pending").textContent =
-        tasks.filter(t => t.status === "Pending").length;
-
-    document.getElementById("completed").textContent =
-        tasks.filter(t => t.status === "Completed").length;
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+/* ADD TASK */
 
-    const title = document.getElementById("title").value.trim();
-    const description = document.getElementById("description").value.trim();
+taskForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const title = document.getElementById("taskTitle").value.trim();
+    const description =
+        document.getElementById("taskDescription").value.trim();
 
     if (!title || !description) {
-        alert("Please enter a title and description.");
+        alert("Input cannot be empty.");
         return;
     }
 
     const task = {
-        id: nextId++,
+        id: nextTaskId++,
         title: title,
         description: description,
-        category: document.getElementById("category").value,
-        status: document.getElementById("status").value
+        category: document.getElementById("taskCategory").value,
+        status: "Pending"
     };
 
     tasks.push(task);
 
-    saveTasks();
-    form.reset();
+    taskForm.reset();
     renderTasks();
+
+    alert("Task added successfully. Your task ID is " + task.id);
 });
 
-function toggleStatus(id) {
-    const task = tasks.find(t => t.id === id);
+/* FIND TASK */
 
-    if (task) {
-        task.status =
-            task.status === "Pending" ? "Completed" : "Pending";
-    }
-
-    saveTasks();
-    renderTasks();
+function findTask(id) {
+    return tasks.find(task => task.id === id);
 }
 
-function deleteTask(id) {
-    if (confirm("Are you sure you want to delete this task?")) {
-        tasks = tasks.filter(t => t.id !== id);
-        saveTasks();
-        renderTasks();
-    }
-}
+/* DISPLAY ALL / SEARCH / FILTER */
 
 function renderTasks() {
-    updateStats();
 
     const keyword = search.value.toLowerCase();
-    const selectedCategory = filter.value;
+    const selectedCategory = categoryFilter.value;
 
     const filteredTasks = tasks.filter(task => {
+
         const matchesSearch =
             String(task.id).includes(keyword) ||
             task.title.toLowerCase().includes(keyword);
@@ -420,11 +1058,11 @@ function renderTasks() {
 
     if (filteredTasks.length === 0) {
         taskList.innerHTML =
-            '<div class="empty">No tasks found. Add your first task!</div>';
-        return;
+            '<div class="empty">No tasks found.</div>';
     }
 
     filteredTasks.forEach(task => {
+
         const card = document.createElement("div");
         card.className = "task";
 
@@ -433,47 +1071,360 @@ function renderTasks() {
 
             <p>${escapeHTML(task.description)}</p>
 
-            <div class="task-info">
+            <div class="tags">
                 <span class="tag">ID: ${task.id}</span>
                 <span class="tag">${escapeHTML(task.category)}</span>
-                <span class="tag ${task.status.toLowerCase()}">
-                    ${escapeHTML(task.status)}
+                <span class="tag ${task.status}">
+                    ${task.status}
                 </span>
             </div>
 
             <div class="actions">
-                <button class="status-btn"
+
+                <button class="dark-btn"
                     onclick="toggleStatus(${task.id})">
-                    Change Status
+                    Update Status
                 </button>
 
-                <button class="delete-btn"
+                <button class="danger-btn"
                     onclick="deleteTask(${task.id})">
                     Delete
                 </button>
+
             </div>
         `;
 
         taskList.appendChild(card);
     });
-}
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
+    updateTaskCounts();
 }
 
 search.addEventListener("input", renderTasks);
-filter.addEventListener("change", renderTasks);
+categoryFilter.addEventListener("change", renderTasks);
+
+/* UPDATE STATUS */
+
+function toggleStatus(id) {
+
+    const task = findTask(id);
+
+    if (!task) return;
+
+    task.status =
+        task.status === "Pending" ? "Completed" : "Pending";
+
+    renderTasks();
+}
+
+/* DELETE TASK */
+
+function deleteTask(id) {
+
+    const task = findTask(id);
+
+    if (!task) return;
+
+    if (confirm("Are you sure you want to delete this task?")) {
+
+        tasks = tasks.filter(task => task.id !== id);
+
+        renderTasks();
+
+        alert("Task deleted successfully.");
+    }
+}
+
+/* COUNT TASKS */
+
+function updateTaskCounts() {
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        task => task.status === "Completed"
+    ).length;
+
+    const pending = tasks.filter(
+        task => task.status === "Pending"
+    ).length;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("pending").textContent = pending;
+    document.getElementById("completed").textContent = completed;
+
+    document.getElementById("rTotal").textContent = total;
+    document.getElementById("rPending").textContent = pending;
+    document.getElementById("rCompleted").textContent = completed;
+
+    let categoryHTML = "";
+
+    CATEGORIES.forEach(category => {
+
+        const count = tasks.filter(
+            task => task.category === category
+        ).length;
+
+        const width = total ? count / total * 100 : 0;
+
+        categoryHTML += `
+            <div class="report-row">
+                <div class="report-label">
+                    <span>${category}</span>
+                    <strong>${count}</strong>
+                </div>
+                <div class="bar">
+                    <div class="fill" style="width:${width}%"></div>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById("rCategories").innerHTML = categoryHTML;
+}
+
+function countTasks() {
+    updateTaskCounts();
+
+    alert(
+        "Total Tasks: " + tasks.length +
+        "\nPending Tasks: " +
+        tasks.filter(t => t.status === "Pending").length +
+        "\nCompleted Tasks: " +
+        tasks.filter(t => t.status === "Completed").length
+    );
+}
+
+function exitProgram() {
+    alert("Thank you for using the CLI Task Manager demonstration.");
+}
 
 renderTasks();
+
+
+/* =====================================
+   PROGRAM 2: TASK SUMMARY ANALYZER
+===================================== */
+
+let analyzerTasks = [];
+
+const countForm = document.getElementById("countForm");
+const collectionPanel = document.getElementById("collectionPanel");
+const collectionFields = document.getElementById("collectionFields");
+const collectionForm = document.getElementById("collectionForm");
+
+/* READ TASK COUNT AND COLLECT TASKS */
+
+countForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const countInput = document.getElementById("taskCount");
+    const count = Number(countInput.value);
+
+    if (!Number.isSafeInteger(count) || count < 0 || countInput.value.trim() === "") {
+        alert("Please enter zero or a positive whole number.");
+        return;
+    }
+
+    if (count > 100) {
+        alert("Please enter a maximum of 100 tasks.");
+        return;
+    }
+
+    analyzerTasks = [];
+
+    collectionFields.innerHTML = "";
+
+    document.getElementById("analyzerReport").style.display = "none";
+
+    for (let i = 1; i <= count; i++) {
+
+        collectionFields.innerHTML += `
+
+            <div class="analyzer-task">
+
+                <h4>Task ${i}</h4>
+
+                <div style="display:grid;gap:12px;">
+
+                    <input
+                        name="title${i}"
+                        placeholder="Enter task title"
+                        required>
+
+                    <select name="category${i}" required>
+                        <option value="">Select Category</option>
+                        <option>Study</option>
+                        <option>Work</option>
+                        <option>Personal</option>
+                        <option>Health</option>
+                    </select>
+
+                    <select name="status${i}" required>
+                        <option value="">Select Status</option>
+                        <option>Pending</option>
+                        <option>Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+        `;
+    }
+
+    collectionPanel.style.display = "block";
+
+    collectionPanel.scrollIntoView({
+        behavior: "smooth"
+    });
+
+    if (count === 0) {
+        generateAnalyzerReport([]);
+    }
+});
+
+/* GENERATE ANALYZER REPORT */
+
+collectionForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const formData = new FormData(collectionForm);
+
+    const count = Number(document.getElementById("taskCount").value);
+
+    analyzerTasks = [];
+
+    for (let i = 1; i <= count; i++) {
+
+        analyzerTasks.push({
+
+            title: formData.get("title" + i).trim(),
+
+            category: formData.get("category" + i),
+
+            status: formData.get("status" + i)
+
+        });
+    }
+
+    generateAnalyzerReport(analyzerTasks);
+});
+
+/* REPORT GENERATION */
+
+function generateAnalyzerReport(data) {
+
+    const total = data.length;
+
+    const completed = data.filter(
+        task => task.status === "Completed"
+    );
+
+    const pending = data.filter(
+        task => task.status === "Pending"
+    );
+
+    const percentage = total
+        ? completed.length / total * 100
+        : 0;
+
+    document.getElementById("aTotal").textContent = total;
+
+    document.getElementById("aCompleted").textContent =
+        completed.length;
+
+    document.getElementById("aPending").textContent =
+        pending.length;
+
+    document.getElementById("aPercentage").textContent =
+        percentage.toFixed(1) + "%";
+
+    document.getElementById("analyzerCircle")
+        .style.setProperty("--progress", percentage + "%");
+
+    /* CATEGORY DISTRIBUTION */
+
+    let categoryHTML = "";
+
+    CATEGORIES.forEach(category => {
+
+        const count = data.filter(
+            task => task.category === category
+        ).length;
+
+        const width = total ? count / total * 100 : 0;
+
+        categoryHTML += `
+
+            <div class="report-row">
+
+                <div class="report-label">
+                    <span>${category}</span>
+                    <strong>${count}</strong>
+                </div>
+
+                <div class="bar">
+                    <div class="fill" style="width:${width}%"></div>
+                </div>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("aCategories").innerHTML =
+        categoryHTML;
+
+    /* PENDING AND COMPLETED LISTS */
+
+    function createList(list) {
+
+        if (list.length === 0) {
+            return "<li>None</li>";
+        }
+
+        return list.map((task, index) => `
+            <li>
+                <span>${index + 1}. ${escapeHTML(task.title)}</span>
+                <span>${escapeHTML(task.category)}</span>
+            </li>
+        `).join("");
+    }
+
+    document.getElementById("aPendingList").innerHTML =
+        createList(pending);
+
+    document.getElementById("aCompletedList").innerHTML =
+        createList(completed);
+
+    /* SHOW REPORT */
+
+    document.getElementById("analyzerReport").style.display = "block";
+
+    document.getElementById("analyzerReport").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* RESET ANALYZER */
+
+function resetAnalyzer() {
+
+    analyzerTasks = [];
+
+    countForm.reset();
+    collectionForm.reset();
+
+    collectionFields.innerHTML = "";
+
+    collectionPanel.style.display = "none";
+
+    document.getElementById("analyzerReport").style.display = "none";
+
+    goTo("program2");
+}
+
 </script>
 
 </body>
