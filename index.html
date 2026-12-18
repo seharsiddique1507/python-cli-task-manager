@@ -660,22 +660,15 @@ footer {
         <div id="taskList"></div>
     </section>
 
-    <footer>
-        TASKFLOW © 2026 | Built to showcase Python CLI Task Manager
-    </footer>
+
 
 </main>
 </div>
 
 <script>
-let tasks = [
-    {id: 1, title: "Complete Python Functions", description: "Practice functions and arguments", category: "Study", status: "Completed"},
-    {id: 2, title: "Build Task Manager", description: "Develop CLI task management system", category: "Work", status: "Pending"},
-    {id: 3, title: "Prepare Project Report", description: "Organize project documentation", category: "Study", status: "Pending"},
-    {id: 4, title: "Review Weekly Goals", description: "Check personal progress", category: "Personal", status: "Completed"}
-];
+let tasks = [];
 
-let nextId = 5;
+let nextId = 1;
 
 const $ = id => document.getElementById(id);
 
