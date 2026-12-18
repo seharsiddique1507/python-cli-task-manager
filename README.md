@@ -3,7 +3,7 @@
 
 <img src="assets/cli-task-manager-banner.gif" alt="CLI Task Manager Banner" width="100%">
 
-#  Python CLI Task Manager
+#  Python CLI Task Manager TaskFlow
 
 ### Organize Tasks • Track Progress • Stay Productive
 
