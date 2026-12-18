@@ -14,6 +14,7 @@
 ---
 
 ### 🚀 Explore Project
+[![🌐 Live Preview](https://img.shields.io/badge/🌐_Live_Preview-FF8C32?style=for-the-badge)](https://seharsiddique1507.github.io/python-cli-task-manager/)
 
 [![Overview](https://img.shields.io/badge/✨_Overview-142D4E?style=for-the-badge)](#project-overview)
 [![Programs](https://img.shields.io/badge/🐍_Programs-24476B?style=for-the-badge)](#description-of-both-programs)
