@@ -247,13 +247,8 @@ Completed Tasks:
 | SA-08 | Invalid task count | Validation message and re-prompt | pass |
 | SA-09 | Category-wise task summary | Correct category-wise report | pass |
 | SA-10 | Display total task count | Correct total number of tasks displayed | pass |
-## 🔍 Verification
 
-```bash
-python -m py_compile task_manager.py task_summary_analyzer.py
-python task_manager.py
-python task_summary_analyzer.py
-```
+
 
 ![Repository](https://img.shields.io/badge/REPOSITORY_STRUCTURE-24476B?style=flat-square)
 
