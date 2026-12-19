@@ -218,25 +218,35 @@ Completed Tasks:
 
 ## 🧪 Unit Cases & Test Cases with Test Results
 
-| Test | Scenario | Expected Result |
-|---|---|---|
-| TM-01 | Add valid task | Task added successfully |
-| TM-02 | Empty title | Validation message |
-| TM-03 | Empty description | Validation message |
-| TM-04 | Invalid category | Re-prompt user |
-| TM-05 | Display empty list | Empty-list message |
-| TM-06 | Search valid ID | Task details displayed |
-| TM-07 | Search invalid ID | Task not found |
-| TM-08 | Update status | Status changed |
-| TM-09 | Delete task | Task deleted |
-| TM-10 | Invalid menu choice | Error message |
-| SA-01 | Collect valid tasks | Report generated |
-| SA-02 | Zero tasks | Zero-count report |
-| SA-03 | Invalid category | Re-prompt user |
-| SA-04 | Invalid status | Re-prompt user |
-| SA-05 | Completed tasks | Correct percentage |
-| SA-06 | Pending tasks | Correct percentage |
+## 🧪 CLI Task Manager – Test Cases
 
+| **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
+| ----------- | ------------ | ------------------- |
+| TM-01 | Add valid task | Task added successfully | pass |
+| TM-02 | Empty title | Validation message | pass |
+| TM-03 | Empty description | Validation message | pass |
+| TM-04 | Invalid category | Re-prompt user | pass |
+| TM-05 | Display empty list | Empty-list message | pass |
+| TM-06 | Search valid ID | Task details displayed | pass |
+| TM-07 | Search invalid ID | Task not found | pass |
+| TM-08 | Update task status | Status changed successfully | pass |
+| TM-09 | Delete existing task | Task deleted successfully | pass |
+| TM-10 | Invalid menu choice | Error message displayed | pass |
+
+## 🧪 Task Summary Analyzer – Test Cases
+
+| **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
+| ----------- | ------------ | ------------------- |
+| SA-01 | Collect valid tasks | Report generated successfully | pass |
+| SA-02 | Zero tasks entered | Zero-count report displayed | pass |
+| SA-03 | Invalid category | Re-prompt user | pass |
+| SA-04 | Invalid status | Re-prompt user | pass |
+| SA-05 | All tasks completed | 100% completion percentage | pass |
+| SA-06 | All tasks pending | 100% pending percentage | pass |
+| SA-07 | Mix of completed and pending tasks | Correct counts and percentages | pass |
+| SA-08 | Invalid task count | Validation message and re-prompt | pass |
+| SA-09 | Category-wise task summary | Correct category-wise report | pass |
+| SA-10 | Display total task count | Correct total number of tasks displayed | pass |
 ## 🔍 Verification
 
 ```bash
