@@ -3,7 +3,7 @@
 
 <img src="assets/cli-task-manager-banner.gif" alt="CLI Task Manager Banner" width="100%">
 
-# 🐍 Python CLI Task Manager
+#  Python CLI Task Manager TaskFlow
 
 ### Organize Tasks • Track Progress • Stay Productive
 
@@ -67,7 +67,7 @@ This repository contains **two separate and independently executable Python prog
 
 ![Programs](https://img.shields.io/badge/PROGRAMS-142D4E?style=flat-square)
 
-## 🐍 Description of Both Programs
+##  Description of Both Programs
 
 ### 1. `task_manager.py`
 
@@ -218,32 +218,37 @@ Completed Tasks:
 
 ## 🧪 Unit Cases & Test Cases with Test Results
 
-| Test | Scenario | Expected Result |
-|---|---|---|
-| TM-01 | Add valid task | Task added successfully |
-| TM-02 | Empty title | Validation message |
-| TM-03 | Empty description | Validation message |
-| TM-04 | Invalid category | Re-prompt user |
-| TM-05 | Display empty list | Empty-list message |
-| TM-06 | Search valid ID | Task details displayed |
-| TM-07 | Search invalid ID | Task not found |
-| TM-08 | Update status | Status changed |
-| TM-09 | Delete task | Task deleted |
-| TM-10 | Invalid menu choice | Error message |
-| SA-01 | Collect valid tasks | Report generated |
-| SA-02 | Zero tasks | Zero-count report |
-| SA-03 | Invalid category | Re-prompt user |
-| SA-04 | Invalid status | Re-prompt user |
-| SA-05 | Completed tasks | Correct percentage |
-| SA-06 | Pending tasks | Correct percentage |
+## 🧪 CLI Task Manager – Test Cases
 
-## 🔍 Verification
+| **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
+| ----------- | ------------ | ------------------- | --------------- |
+| TM-01 | Add valid task | Task added successfully | Pass |
+| TM-02 | Empty title | Validation message | Pass |
+| TM-03 | Empty description | Validation message | Pass |
+| TM-04 | Invalid category | Re-prompt user | Pass |
+| TM-05 | Display empty list | Empty-list message | Pass |
+| TM-06 | Search valid ID | Task details displayed | Pass |
+| TM-07 | Search invalid ID | Task not found | Pass |
+| TM-08 | Update task status | Status changed successfully | Pass |
+| TM-09 | Delete existing task | Task deleted successfully | Pass |
+| TM-10 | Invalid menu choice | Error message displayed | Pass |
 
-```bash
-python -m py_compile task_manager.py task_summary_analyzer.py
-python task_manager.py
-python task_summary_analyzer.py
-```
+## 🧪 Task Summary Analyzer – Test Cases
+
+| **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
+| ----------- | ------------ | ------------------- | ----------------|
+| SA-01 | Collect valid tasks | Report generated successfully | pass |
+| SA-02 | Zero tasks entered | Zero-count report displayed | pass |
+| SA-03 | Invalid category | Re-prompt user | pass |
+| SA-04 | Invalid status | Re-prompt user | pass |
+| SA-05 | All tasks completed | 100% completion percentage | pass |
+| SA-06 | All tasks pending | 100% pending percentage | pass |
+| SA-07 | Mix of completed and pending tasks | Correct counts and percentages | pass |
+| SA-08 | Invalid task count | Validation message and re-prompt | pass |
+| SA-09 | Category-wise task summary | Correct category-wise report | pass |
+| SA-10 | Display total task count | Correct total number of tasks displayed | pass |
+
+
 
 ![Repository](https://img.shields.io/badge/REPOSITORY_STRUCTURE-24476B?style=flat-square)
 
@@ -268,7 +273,7 @@ python-cli-task-manager/
 ## 👩‍💻 Author Details
 
 - **GitHub:** [seharsiddique1507](https://github.com/seharsiddique1507)
-- **Repository:** [Python CLI Task Manager](https://github.com/seharsiddique1507/python-cli-task-manager)
+- **Repository:** https://github.com/seharsiddique1507/python-cli-task-manager
 - **Email:** seharsiddique15@gmail.com
 
 ---
