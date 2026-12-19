@@ -221,22 +221,22 @@ Completed Tasks:
 ## 🧪 CLI Task Manager – Test Cases
 
 | **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
-| ----------- | ------------ | ------------------- |
-| TM-01 | Add valid task | Task added successfully | pass |
-| TM-02 | Empty title | Validation message | pass |
-| TM-03 | Empty description | Validation message | pass |
-| TM-04 | Invalid category | Re-prompt user | pass |
-| TM-05 | Display empty list | Empty-list message | pass |
-| TM-06 | Search valid ID | Task details displayed | pass |
-| TM-07 | Search invalid ID | Task not found | pass |
-| TM-08 | Update task status | Status changed successfully | pass |
-| TM-09 | Delete existing task | Task deleted successfully | pass |
-| TM-10 | Invalid menu choice | Error message displayed | pass |
+| ----------- | ------------ | ------------------- | --------------- |
+| TM-01 | Add valid task | Task added successfully | Pass |
+| TM-02 | Empty title | Validation message | Pass |
+| TM-03 | Empty description | Validation message | Pass |
+| TM-04 | Invalid category | Re-prompt user | Pass |
+| TM-05 | Display empty list | Empty-list message | Pass |
+| TM-06 | Search valid ID | Task details displayed | Pass |
+| TM-07 | Search invalid ID | Task not found | Pass |
+| TM-08 | Update task status | Status changed successfully | Pass |
+| TM-09 | Delete existing task | Task deleted successfully | Pass |
+| TM-10 | Invalid menu choice | Error message displayed | Pass |
 
 ## 🧪 Task Summary Analyzer – Test Cases
 
 | **Test ID** | **Scenario** | **Expected Result** | **Test Result** |
-| ----------- | ------------ | ------------------- |
+| ----------- | ------------ | ------------------- | ----------------|
 | SA-01 | Collect valid tasks | Report generated successfully | pass |
 | SA-02 | Zero tasks entered | Zero-count report displayed | pass |
 | SA-03 | Invalid category | Re-prompt user | pass |
