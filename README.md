@@ -217,6 +217,25 @@ Completed Tasks:
 ![Testing](https://img.shields.io/badge/TESTING_&_RESULTS-142D4E?style=flat-square)
 
 ## 🧪 Unit Cases & Test Cases with Test Results
+---
+
+## 🧪 Automated Testing with Pytest
+
+This project uses **Pytest**, a Python testing framework, to verify the functionality, input validation, task management operations, and task summary calculations of both programs.
+
+### ⚙️ Testing Framework
+
+| Tool | Purpose |
+|---|---|
+| Python 3.13 | Programming Language |
+| Pytest | Automated Testing Framework |
+| Monkeypatch | Mocking user input |
+| Capsys | Capturing program output |
+
+### 📦 Install Pytest
+
+```bash
+pip install pytest
 
 ## 🧪 CLI Task Manager – Test Cases
 
