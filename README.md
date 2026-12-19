@@ -234,7 +234,7 @@ This project uses **Pytest**, a Python testing framework, to verify the function
 
 ### 📦 Install Pytest
 
-```bash
+
 pip install pytest
 
 ## 🧪 CLI Task Manager – Test Cases
